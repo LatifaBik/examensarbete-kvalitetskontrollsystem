@@ -44,119 +44,152 @@ ett felmeddelande och användaren får försöka igen.
 
 ---
 
-## UC2 – Välja testmetod
+## UC2 – Ange batchnummer och välja testmetod
 
-**Aktör:** Laboratoriepersonal och labbchef.
+**Aktörer**
+- Laboratoriepersonal
+- Labbchef
 
-**Syfte:** Välja en befintlig testmetod för kvalitetskontroll.
+**Syfte**
+Identifiera vilken batch som ska kvalitetskontrolleras
+och välja en lämplig testmetod.
 
-**Förutsättningar:**
+**Förutsättningar**
 - Användaren är inloggad.
-- Testmetoder finns registrerade i systemet.
+- Produkten är fördefinierad i systemet.
+- Minst en testmetod finns registrerad.
 
-**Huvudflöde:**
-1. Användaren öppnar listan över tillgängliga testmetoder.
-2. Användaren väljer önskad testmetod.
-3. Systemet hämtar metodens kontrollparametrar,
-   måttenheter och specifikationsgränser.
-4. Systemet visar ett formulär anpassat till vald testmetod.
+**Huvudflöde**
+1. Systemet visar produktinformation.
+2. Användaren anger batchnummer.
+3. Systemet validerar batchnumret.
+4. Systemet visar tillgängliga testmetoder för produkten.
+5. Användaren väljer testmetod.
+6. Systemet hämtar tillhörande kontrollparametrar
+   och specifikationsgränser.
+7. Systemet visar ett anpassat inmatningsformulär.
 
-**Alternativt flöde:** Om inga testmetoder finns tillgängliga
-visar systemet ett informationsmeddelande.
+**Alternativt flöde**
+- Om batchnummer saknas eller inte uppfyller
+  inmatningskraven visas ett felmeddelande.
+- Användaren får möjlighet att korrigera batchnumret.
 
-**Eftervillkor:** Vald testmetod är tillgänglig för registrering
-av mätresultat.
+**Resultat**
+Batchnummer och testmetod är valda och användaren
+kan registrera mätresultat.
 
-**Koppling till krav:** FR2, FR3.
+**Koppling till krav**
+FR2, FR3.
 
 ---
 
 ## UC3 – Registrera och bedöma mätresultat
 
-**Aktör:** Laboratoriepersonal och labbchef.
+**Aktörer**
+- Laboratoriepersonal
+- Labbchef
 
-**Syfte:** Registrera mätresultat och automatiskt bedöma
-om resultaten uppfyller gällande specifikationsgränser.
+**Syfte**
+Registrera mätresultat för en batch och automatiskt
+bedöma resultatet mot gällande specifikationsgränser.
 
-**Förutsättningar:**
+**Förutsättningar**
 - Användaren är inloggad.
-- En testmetod har valts.
-- Kontrollparametrar och specifikationsgränser finns definierade.
+- Batchnummer har angetts.
+- Testmetod har valts enligt UC2.
 
-**Huvudflöde:**
-1. Systemet visar kontrollparametrar och specifikationsgränser
-   för vald testmetod.
-2. Användaren matar in mätresultat för respektive kontrollparameter.
-3. Systemet validerar inmatade värden.
-4. Systemet jämför mätresultaten med specifikationsgränserna.
-5. Systemet bedömer varje mätresultat som godkänt eller underkänt.
-6. Systemet visar en sammanfattande bedömning av testet.
-7. Användaren bekräftar och sparar resultatet.
-8. Systemet sparar testresultat, bedömning, testmetod,
-   specifikationsgränser, ansvarig användare, datum och tid.
+**Huvudflöde**
+1. Användaren matar in mätresultat för varje kontrollparameter.
+2. Systemet validerar inmatade värden.
+3. Systemet jämför mätvärden med gällande specifikationsgränser.
+4. Systemet bedömer varje kontrollparameter som godkänd
+   eller underkänd.
+5. Systemet bedömer testets sammanlagda resultat.
+6. Systemet visar resultatbedömningen.
+7. Användaren bekräftar att testresultatet ska sparas.
+8. Systemet hämtar befintlig batch eller skapar en ny batch.
+9. Systemet sparar testresultatet med tillhörande mätresultat,
+   specifikationsgränser, batch, testmetod, användare och tidpunkt.
+10. Systemet bekräftar att testresultatet har sparats.
+11. Användaren kan fortsätta testa samma batch utan att
+    ange batchnumret på nytt.
 
-**Alternativa flöden:**
-- Vid saknade eller ogiltiga mätvärden visas ett felmeddelande
-  och användaren får korrigera inmatningen.
-- Om en kontrollparameter inte uppfyller specifikationsgränsen
-  markeras testet som underkänt.
-  Resultatet kan fortfarande sparas.
+**Alternativt flöde:**
+- Om obligatoriska mätvärden saknas eller är ogiltiga
+  visas ett felmeddelande.
+- Användaren får möjlighet att korrigera inmatningen.
+- Om användaren avbryter testet sparas inget resultat
+  och ingen ny batch skapas.
 
-**Eftervillkor:** Testresultatet är sparat och tillgängligt
-för historik, spårbarhet och uppföljning.
+**Eftervillkor:** Testresultatet och tillhörande mätresultat
+är sparade med koppling till produkt, batch, testmetod,
+användare och tidpunkt samt är tillgängliga för historik,
+spårbarhet och uppföljning.
 
-**Koppling till krav:** FR6, FR7, FR8, FR12.
+**Koppling till krav**
+FR6, FR7, FR8, FR12, FR14.
 
 ---
 
-## UC4 – Visa och filtrera tidigare testresultat
+## UC4 - Visa och filtrera tidigare testresultat
 
 **Aktör:** Laboratoriepersonal och labbchef.
 
-**Syfte:** Söka efter och följa upp tidigare testresultat.
+**Syfte:** Söka efter och följa upp tidigare testresultat
+för att säkerställa spårbarhet och kvalitetsuppföljning.
 
 **Förutsättningar:** Användaren är inloggad.
 
 **Huvudflöde:**
 1. Användaren öppnar sidan för testhistorik.
-2. Systemet hämtar och visar tidigare testresultat.
-3. Användaren väljer önskade filter, exempelvis testmetod,
-   datumintervall eller resultatbedömning.
-4. Systemet visar resultat som matchar valda filter.
+2. Systemet visar tidigare testresultat med produktkod,
+   batchnummer, testmetod, tidpunkt och resultatstatus.
+3. Användaren väljer önskat filter: batchnummer,
+   testmetod eller resultatbedömning.
+4. Systemet visar resultat som matchar valt filter.
 5. Användaren väljer ett testresultat för att visa detaljer.
+6. Systemet visar mätvärden, enheter, sparade
+   specifikationsgränser, resultatbedömning och ansvarig
+   användare.
 
-**Alternativt flöde:** Om inga resultat matchar valda filter
-visar systemet ett informationsmeddelande.
+**Alternativt flöde:**
+- Om inga testresultat finns visar systemet ett
+  informationsmeddelande.
+- Om inga resultat matchar valt filter visar systemet
+  ett informationsmeddelande.
 
 **Eftervillkor:** Användaren har tillgång till efterfrågade
-testresultat och tillhörande information.
+testresultat och tillhörande information utan att
+sparade uppgifter förändras.
 
-**Koppling till krav:** FR9, FR11.
+**Koppling till krav:** FR9, FR11, FR12.
 
 ---
 
-## UC5 – Visa trender i mätresultat
+## UC5 - Visa trender
 
 **Aktör:** Laboratoriepersonal och labbchef.
 
-**Syfte:** Följa utvecklingen av mätresultat över tid.
+**Syfte:** Följa utvecklingen av produktens kvalitet över
+tid och identifiera variationer mellan tillverkningsbatcher.
 
-**Förutsättningar:**
-- Användaren är inloggad.
-- Tidigare mätresultat finns registrerade.
+**Förutsättningar:** Användaren är inloggad.
 
 **Huvudflöde:**
-1. Användaren öppnar sidan för trenduppföljning.
-2. Användaren väljer testmetod och kontrollparameter.
-3. Användaren väljer önskat datumintervall.
-4. Systemet hämtar relevanta mätresultat.
-5. Systemet presenterar mätresultaten i ett diagram över tid.
+1. Användaren öppnar sidan för trendanalys.
+2. Användaren väljer en testmetod.
+3. Användaren väljer en tillhörande kontrollparameter.
+4. Systemet hämtar historiska mätresultat för vald
+   kontrollparameter.
+5. Systemet visar mätresultaten i ett linjediagram
+   med tidpunkt på X-axeln och mätvärde på Y-axeln.
 
-**Alternativt flöde:** Om inga mätresultat finns för vald
-parameter och tidsperiod visas ett informationsmeddelande.
+**Alternativt flöde:**
+- Om mätresultat saknas visar systemet ett
+  informationsmeddelande.
 
-**Eftervillkor:** Användaren kan följa och analysera
-mätresultatens utveckling över tid.
+**Eftervillkor:** Användaren kan följa utvecklingen av
+vald kontrollparameter över tid.
 
 **Koppling till krav:** FR10.
 
